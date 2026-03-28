@@ -1,0 +1,66 @@
+body {
+    display: grid;
+    font-family: Arial}
+
+h1 {
+    text-align: center;
+
+    a {
+        color:rgb(179, 158, 100);
+        text-decoration: none}}
+
+header {
+    background-color: rgb(191, 177, 137);
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center}
+
+header ul {
+    position:absolute;
+    left: 0; right: 0;
+    z-index: 5000;
+    padding: 0;
+    background: rgb(255, 255, 255);
+
+        li {
+            padding: 10px;
+            list-style-type: none;
+            text-align: center;
+            color: rgb(179, 158, 100)}
+
+            li:hover {
+                background: rgb(238, 226, 192)}}
+
+#menu{
+    padding:0; margin:0;
+
+    ul {
+    padding:0; margin:0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;;
+    height: 50px;
+    list-style-type: none;}
+
+        a { 
+        display:grid;
+        align-items: center;
+        justify-content: space-around;
+        height:50px;
+        background-color: rgb(179, 158, 100);
+        color: rgb(255, 255, 255);  
+        text-decoration: none;}
+
+            a:hover {
+                height:50px;
+                color: rgb(179, 158, 100);
+                background: rgb(238, 226, 192)}}
+
+#carte {
+    display: flex;
+    height: 100vh;}
+  
+footer {
+    text-align: center;
+    color: rgb(207, 200, 164);
+    background-color: rgb(255, 255, 255)}
