@@ -16,15 +16,25 @@
     <h1><a href="/">Carte & Géolocalisation</a></h1>    
     <header id="header">
                 <form action="">
-                    <input type="text" class="form-control fs-2 me-2" v-model="recherche" @input="autocomplete"> 
-                        <ul id="communes" v-if="communes.length" @click="geocode"> 
-                        <li v-for="commune in communes" @click="recupgeom(commune)">
+                    <input type="text" class="form-control fs-2 me-2" v-model="recherche" @input="autocomplete">
+                    <ul id="communes" v-if="communes.commence_par.length || communes.contient.length 
+                    || communes.finit_par.length" @submit-prevent="geocode"> 
+                        <li v-if="communes.commence_par.length"><strong>Commence par :</strong></li>
+                        <li v-for="commune in communes.commence_par" @click="recupgeom(commune)">
                         {{ commune.nom }} {{ commune.insee }}
+                        </li>
+                         <li v-if="communes.contient.length"><strong>Contient:</strong></li>
+                        <li v-for="commune in communes.contient" @click="recupgeom(commune)">
+                          {{ commune.nom }} {{ commune.insee }}  
+                        </li>
+                         <li v-if="communes.finit_par.length"><strong>Finit par :</strong></li>
+                        <li v-for="commune in communes.finit_par" @click="recupgeom(commune)">
+                          {{ commune.nom }} {{ commune.insee }}  
                         </li>
                     </ul>
                 </form> 
     </header>
-        <script src="https://cdn.jsdelivr.net/npm/vue"></script>
+        
   
 
     <menu id="menu">
@@ -33,7 +43,8 @@
             <li><strong><a href="/map">Explorer la carte</a></strong></li>
         </ul>
     </menu>
-
+    <script src="https://cdn.jsdelivr.net/npm/vue"></script>
+    
     <div id="carte">
     <script src="assets/map.js"></script></div>
 </body>
