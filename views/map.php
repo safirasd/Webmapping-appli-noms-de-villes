@@ -36,7 +36,7 @@
                     </form> 
 
                 <ul id="surfcom" v-if="afficherCount"> 
-                    <p>Classification du nombre de communes par superficie en km²</p>
+                    <p>Nombre de communes par superficie en km²</p>
                     <li>0-36km²: {{ count.classe1 }} communes</li>
                     <li>36-72km²: {{ count.classe2 }} communes </li>
                     <li>72-108km²: {{ count.classe3 }} communes</li>
