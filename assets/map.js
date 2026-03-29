@@ -36,16 +36,16 @@ Vue.createApp({
     },
 
     autocomplete() {
-        let url ='/map?recherche=' + this.recherche;
+        let url = '/map?recherche=' + this.recherche;
         fetch(url)
             .then(result => result.json())
             .then(donnees => {
                     this.communes = donnees;
+
             });
     },
 
         recupgeom(commune) {
-            console.log('commune select', commune);
         this.communes = {
             'commence_par': [],
             'contient': [],
@@ -66,10 +66,10 @@ Vue.createApp({
 
                 marker.clearLayers();
                 L.marker([donnees.lat, donnees.lon]).addTo(marker).bindPopup(commune.nom);
-        })
+                })
                 .catch(error => {
-                console.error('Erreur:', error);
+                    console.error('Erreur:', error);
                 });
-}},
-
+        }
+    },
 }).mount('#header');

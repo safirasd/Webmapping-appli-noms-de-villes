@@ -32,19 +32,21 @@
                           {{ commune.nom }} {{ commune.insee }}  
                         </li>
                     </ul>
-                </form> 
+                </form>   
+                <script src="https://cdn.jsdelivr.net/npm/vue"></script>
     </header>
-        
   
-
+        
     <menu id="menu">
-        <ul>
+        <ul>           
             <li><strong><a href="/login">Connexion</a></strong></li>
             <li><strong><a href="/map">Explorer la carte</a></strong></li>
+            <li><strong><a href="/map?recherche=Geo&option=commence_par">Noms commençant par "Geo"</a></strong></li>
+            <li><strong><a href="/map?recherche=ma&option=contient">Noms contenant "ma"</a></strong></li>
+            <li><strong><a href="/map?recherche=tic&option=finit_par">Noms finissant par "tic"</a></strong></li>
         </ul>
     </menu>
-    <script src="https://cdn.jsdelivr.net/npm/vue"></script>
-    
+
     <div id="carte">
     <script src="assets/map.js"></script></div>
 </body>
