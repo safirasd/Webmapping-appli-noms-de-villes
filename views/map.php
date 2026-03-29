@@ -15,7 +15,7 @@
 <body> 
     <h1><a href="/">Carte & Géolocalisation</a></h1>    
     <header id="header">
-                <form action="" @submit.prevent="geocode">
+                <form action="">
                     <input type="text" class="form-control fs-2 me-2" v-model="recherche" @input="research">
                     <ul id="communes" v-if="communes.commence_par.length || communes.contient.length 
                     || communes.finit_par.length" @submit-prevent="geocode"> 
