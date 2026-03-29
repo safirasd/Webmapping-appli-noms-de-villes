@@ -16,21 +16,37 @@ header {
     align-items: center;
     justify-content: center}
 
-header ul {
+button {
+   top:30px; 
+   height: 30px;
+   margin-right:50px;
+   background-color: white;
+   border: none;
+   border-radius: 6px;
+   color: rgb(179, 158, 100);;
+   text-decoration: none;
+   cursor: pointer;
+}    
+#barre {
+    width: 500px;
+}
+
+header ul#communes {
     position:absolute;
     left: 0; right: 0;
     z-index: 5000;
     padding: 0;
-    background: rgb(255, 255, 255);
+    background: rgb(255, 255, 255);}
 
-        li {
+header ul li {
             padding: 10px;
             list-style-type: none;
             text-align: center;
             color: rgb(179, 158, 100)}
 
-            li:hover {
-                background: rgb(238, 226, 192)}}
+header ul#communes li:hover {
+                background: rgb(238, 226, 192)}
+
 
 #menu{
     padding:0; margin:0;
@@ -59,7 +75,22 @@ header ul {
 #carte {
     display: flex;
     height: 100vh;}
-  
+
+#surfcom { 
+    position: absolute;
+    top: 450px;
+    width: 230px;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 5000;
+    padding: 15px 10px;
+    border-radius: 4px;
+}
+
+#surfcom li { 
+    list-style-type: none;
+    font-size: 13px;
+    color: rgb(0, 0, 0);}
+
 footer {
     text-align: center;
     color: rgb(207, 200, 164);

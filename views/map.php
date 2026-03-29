@@ -16,7 +16,8 @@
     <h1><a href="/">FRENCH CITIES EXPLORER</a></h1>    
     <header id="header">
                 <form action="">
-                    <input type="text" class="form-control fs-2 me-2" v-model="recherche" @input="research">
+                    <button @click.prevent="afficherCount = !afficherCount">Afficher données</button>
+                    <input id="barre" type="text" class="form-control fs-2 me-2" v-model="recherche" @input="research">
                     <ul id="communes" v-if="communes.commence_par.length || communes.contient.length 
                     || communes.finit_par.length" @submit-prevent="geocode"> 
                         <li v-if="communes.commence_par.length"><strong>Commence par :</strong></li>
@@ -31,8 +32,17 @@
                         <li v-for="commune in communes.finit_par" @click="recupgeom(commune)">
                           {{ commune.nom }} {{ commune.insee }}  
                         </li>
-                    </ul>
-                </form>   
+                    </ul> 
+                    </form> 
+
+                <ul id="surfcom" v-if="afficherCount"> 
+                    <p>Classification du nombre de communes par superficie en km²</p>
+                    <li>0-36km²: {{ count.classe1 }} communes</li>
+                    <li>36-72km²: {{ count.classe2 }} communes </li>
+                    <li>72-108km²: {{ count.classe3 }} communes</li>
+                    <li>108-144km²: {{ count.classe4 }} communes</li>
+                    <li>+ de 144km² : {{ count.classe5 }} communes</li>
+                </ul>
                 <script src="https://cdn.jsdelivr.net/npm/vue"></script>
     </header>
   
@@ -44,6 +54,7 @@
             <li><strong><a href="/map?recherche=Geo&option=commence_par">Noms commençant par "Geo"</a></strong></li>
             <li><strong><a href="/map?recherche=ma&option=contient">Noms contenant "ma"</a></strong></li>
             <li><strong><a href="/map?recherche=tic&option=finit_par">Noms finissant par "tic"</a></strong></li>
+            <li @click="afficherCount = !afficherCount"> {{ afficherCount ? 'Masquer' : 'Afficher' }} les stats</li>
         </ul>
     </menu>
 

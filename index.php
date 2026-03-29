@@ -42,22 +42,24 @@ Flight::route('/map', function () {
             $option = $_GET['option'];
 
         if ($option === 'commence_par') {
-        $sql = "SELECT nom, insee FROM communes WHERE nom LIKE '$recherche%' LIMIT 10";
-        $result = mysqli_query($link, $sql);
-        foreach ($result as $commune)
-            $commence_par[] = $commune;}
+            $sql = "SELECT nom, insee FROM communes WHERE nom LIKE '$recherche%' LIMIT 10";
+            $result = mysqli_query($link, $sql);
+            foreach ($result as $commune)
+                $commence_par[] = $commune;
+        }
         
         if ($option === 'contient') {
-        $sql2 = "SELECT nom, insee FROM communes WHERE nom LIKE '%$recherche%' LIMIT 10";  
-        $result = mysqli_query($link, $sql2);        
-        foreach ($result as $commune)
-            $contient[] = $commune;}
+            $sql2 = "SELECT nom, insee FROM communes WHERE nom LIKE '%$recherche%' LIMIT 10";  
+            $result = mysqli_query($link, $sql2);        
+            foreach ($result as $commune)
+                $contient[] = $commune;
+        }
         
         if ($option === 'finit_par') {
-        $sql3 = "SELECT nom, insee FROM communes WHERE nom LIKE '%$recherche' LIMIT 10";
-        $result = mysqli_query($link, $sql3);
-        foreach ($result as $commune)
-            $finit_par[] = $commune;}
+            $sql3 = "SELECT nom, insee FROM communes WHERE nom LIKE '%$recherche' LIMIT 10";
+            $result = mysqli_query($link, $sql3);
+            foreach ($result as $commune)
+                $finit_par[] = $commune;}
 
         } else {
             $sql = "SELECT nom, insee FROM communes WHERE nom LIKE '$recherche%' LIMIT 10";
@@ -73,16 +75,29 @@ Flight::route('/map', function () {
             $sql3 = "SELECT nom, insee FROM communes WHERE nom LIKE '%$recherche' LIMIT 10";
             $result = mysqli_query($link, $sql3);
             foreach ($result as $commune)
-                $finit_par[] = $commune;
-        }
+                $finit_par[] = $commune; 
+            }
         
-        $communes = [
-            'commence_par' => $commence_par,
-            'contient' => $contient,
-            'finit_par' => $finit_par,
-        ];
         
-        Flight::json($communes);
+            $communes = [
+                'commence_par' => $commence_par,
+                'contient' => $contient,
+                'finit_par' => $finit_par,
+            ];
+        
+            Flight::json($communes);
+
+        } elseif (isset($_GET['surfcount'])) {
+            $requete = "SELECT COUNT(CASE WHEN surface < 3600 THEN 1 END) AS classe1, 
+                       COUNT(CASE WHEN surface >= 3600 AND surface < 7200 THEN 1 END) AS classe2, 
+                       COUNT(CASE WHEN surface >= 7200 AND surface < 10800 THEN 1 END) AS classe3, 
+                       COUNT(CASE WHEN surface >= 10800 AND surface < 14400 THEN 1 END) AS classe4, 
+                       COUNT(CASE WHEN surface >= 14400 THEN 1 END) AS classe5 FROM communes";
+            $result = mysqli_query($link, $requete);
+            $surfcount = mysqli_fetch_assoc($result);
+
+        Flight::json($surfcount);
+
     } else {
         Flight::render('map');
     }

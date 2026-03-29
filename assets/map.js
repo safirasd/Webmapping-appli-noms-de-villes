@@ -16,8 +16,17 @@ Vue.createApp({
             communes: {
             'commence_par': [],
             'contient': [],
-            'finit_par': [],
+            'finit_par': [], 
+        },
+            count: {
+                classe1: 0,
+                classe2: 0,
+                classe3: 0,
+                classe4: 0,
+                classe5: 0,
             },
+
+            afficherCount: false,
         };
     },
 
@@ -45,6 +54,14 @@ Vue.createApp({
                         this.communes = donnees;
                 });
             },
+        
+        surfCount() {
+            fetch('/map?surfcount=1')
+            .then(result => result.json())
+            .then(donnees => {
+                this.count = donnees;
+        });
+    },
 
         recupgeom(commune) {
             this.communes = {
@@ -62,14 +79,19 @@ Vue.createApp({
                     let bounds = geomCommune.getBounds();
                     map.fitBounds(bounds);
 
-                    let surfareakm2 = (donnees.area/100).toFixed(2);
+                    let surfAreaKm2 = (donnees.area/100).toFixed(2);
                     marker.clearLayers();
-                    L.marker([donnees.lat, donnees.lon]).addTo(marker).bindPopup(commune.nom + ' - ' + surfareakm2 + 'km²');
+                    L.marker([donnees.lat, donnees.lon]).addTo(marker).bindPopup(commune.nom + ' - ' + surfAreaKm2 + 'km²');
                     })
                     .catch(error => {
                         console.error('Erreur:', error);
                     });
-            }
+            },
+        
         },
+    mounted() {
+        this.surfCount();
+    }
 
 }).mount('#header');
+
