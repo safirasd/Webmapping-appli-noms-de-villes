@@ -5,9 +5,9 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
-let geomCommune = L.geoJSON().addTo(map);
 let research = L.geoJSON().addTo(map);
 let marker = L.geoJSON().addTo(map);
+let geomCommune = L.geoJSON().addTo(map);
 
 Vue.createApp({
     data() {
@@ -29,47 +29,46 @@ Vue.createApp({
                 .then(donnees => {
                     research.clearLayers()
                     research.addData(donnees);
-                })
-            .catch(error => {
-                console.error('Erreur:', error);
-            });
-    },
+                });
+        },
 
-    autocomplete() {
-        let url = '/map?recherche=' + this.recherche;
-        fetch(url)
-            .then(result => result.json())
-            .then(donnees => {
-                    this.communes = donnees;
-
-            });
-    },
+        research() {
+            let url = '/map?recherche=' + this.recherche;
+            fetch(url)
+                .then(result => result.json())
+                .then(donnees => {
+                    if (donnees.commence_par.length === 0 &&
+                        donnees.contient.length === 0 &&
+                        donnees.finit_par.length === 0) {
+                        alert('Aucune commune trouvée');
+                    }
+                        this.communes = donnees;
+                });
+            },
 
         recupgeom(commune) {
-        this.communes = {
-            'commence_par': [],
-            'contient': [],
-            'finit_par': [],
-            };
-        this.recherche = commune.nom;
-        let url ='/villes?insee=' + commune.insee; 
-        fetch(url)
-            .then(result => result.json())
-            .then(donnees => {
-                console.log(donnees);
-                console.log(donnees.lat, donnees.lon);
+            this.communes = {
+                'commence_par': [],
+                'contient': [],
+                'finit_par': [],
+                };
+            this.recherche = commune.nom;
+            let url ='/villes?insee=' + commune.insee; 
+            fetch(url)
+                .then(result => result.json())
+                .then(donnees => {
+                    geomCommune.clearLayers();
+                    geomCommune.addData(donnees.geom);
+                    let bounds = geomCommune.getBounds();
+                    map.fitBounds(bounds);
 
-                geomCommune.clearLayers();
-                geomCommune.addData(donnees.geom);
-                let bounds = geomCommune.getBounds();
-                map.fitBounds(bounds);
+                    marker.clearLayers();
+                    L.marker([donnees.lat, donnees.lon]).addTo(marker).bindPopup(commune.nom);
+                    })
+                    .catch(error => {
+                        console.error('Erreur:', error);
+                    });
+            }
+        },
 
-                marker.clearLayers();
-                L.marker([donnees.lat, donnees.lon]).addTo(marker).bindPopup(commune.nom);
-                })
-                .catch(error => {
-                    console.error('Erreur:', error);
-                });
-        }
-    },
 }).mount('#header');
