@@ -10,9 +10,9 @@ Taper sur la barre de recherche le nom de la/des commune(s) qui vous intéresse.
 Cliquer sur la commune de votre choix dans la liste afin de faire apparaître sa géométrie et le popup. En cliquant sur le pop-up, le nom de la commune et sa superficie en km² s'affichent sur la petite fenêtre.
 Saisir une autre commune sur la barre de recherche pour vider l'ancienne requête.
 
-Note : *Une boîte de dialogue s'affiche automatiquement dès que l'utilisateur saisit un certain nombre de caractères qui ne matche avec aucun résultat.
+**Note** : *Une boîte de dialogue s'affiche automatiquement dès que l'utilisateur saisit un certain nombre de caractères qui ne matche avec aucun résultat.
 Lorsque l'on clique `Entrée`, la carte s'actualise et vide la recherche*
---
+
 Cliquer sur les options du Menu pour afficher les communes "Noms commençant par 'Geo'", "Noms contenant 'Ma'" et "Noms finissant par 'Tic'" via l'API `https://data.geopf.fr/geocodage/openapi`
 
 
