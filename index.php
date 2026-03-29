@@ -96,7 +96,8 @@ Flight::route('/villes', function () {
 
     $requete = "SELECT ST_AsGeoJSON(geometry) AS geom,
     ST_X(ST_GeomFromText(ST_AsText(ST_Centroid(geometry)),4326)) AS lon, 
-    ST_Y(ST_GeomFromText(ST_AsText(ST_Centroid(geometry)),4326)) AS lat
+    ST_Y(ST_GeomFromText(ST_AsText(ST_Centroid(geometry)),4326)) AS lat,
+    surface AS area
     FROM communes WHERE insee = '$insee'";
 
     $result = mysqli_query($link, $requete);
@@ -107,7 +108,9 @@ Flight::route('/villes', function () {
     if ($commune) {
         $commune['geom'] = json_decode($commune['geom']);
         $commune['lon'] = floatval($commune['lon']);
-        $commune['lat'] = floatval($commune['lat']);}
+        $commune['lat'] = floatval($commune['lat']);
+        $commune['area'] = floatval($commune['area']);
+        }
 
     ini_set('serialize_precision', '-1');
     Flight::json($commune);

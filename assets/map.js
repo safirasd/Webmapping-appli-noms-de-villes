@@ -62,8 +62,9 @@ Vue.createApp({
                     let bounds = geomCommune.getBounds();
                     map.fitBounds(bounds);
 
+                    let surfareakm2 = (donnees.area/100).toFixed(2);
                     marker.clearLayers();
-                    L.marker([donnees.lat, donnees.lon]).addTo(marker).bindPopup(commune.nom);
+                    L.marker([donnees.lat, donnees.lon]).addTo(marker).bindPopup(commune.nom + ' - ' + surfareakm2 + 'km²');
                     })
                     .catch(error => {
                         console.error('Erreur:', error);
