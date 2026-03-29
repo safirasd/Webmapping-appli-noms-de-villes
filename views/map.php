@@ -13,7 +13,7 @@
     <title>Carte</title>
 </head>
 <body> 
-    <h1><a href="/">Carte & Géolocalisation</a></h1>    
+    <h1><a href="/">FRENCH CITIES EXPLORER</a></h1>    
     <header id="header">
                 <form action="">
                     <input type="text" class="form-control fs-2 me-2" v-model="recherche" @input="research">

@@ -9,7 +9,7 @@
 
 <body>
     <!-- HEADER -->  
-<h1><a href="/">Carte & Géolocalisation</a></h1>    
+<h1><a href="/">FRENCH CITIES EXPLORER</a></h1>    
 <header id="header">
 </header>
 <!-- MENU -->

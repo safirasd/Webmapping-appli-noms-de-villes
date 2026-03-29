@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets\map.css">
-    <title>Géolocalisation</title>
+    <title>Carto Explorer</title>
 </head>
 
 <body>
 <!-- HEADER -->  
-<h1><a href="/">Carte & Géolocalisation</a></h1>    
+<h1><a href="/">FRENCH CITIES EXPLORER</a></h1>    
 <header id="header">
 
 </header>
