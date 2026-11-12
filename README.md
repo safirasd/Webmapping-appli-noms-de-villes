@@ -1,4 +1,9 @@
-## Application Webcartographique des noms de communes de France Métropolitaine et des territoires ultra-marins 
+# Application Webcartographique des noms de communes de France Métropolitaine et des territoires ultra-marins 
+
+Auteur : Safira Said 
+<br> D'après le cours de *Programmation* de Vincent De Oliveira - [Le web de A à Z](https://web.iamvdo.me)
+<br> Édité en mars 2026
+
 
 Vous trouverez en page d'accueil :
 - La page "connexion" dans le menu qui n'est autre qu'une simulation de connexion.
@@ -21,17 +26,11 @@ Cliquer sur le bouton `Afficher données` pour visualiser les données sur la cl
 \
 *Une boîte de dialogue s'affiche automatiquement dès que l'utilisateur saisit un certain nombre de caractères qui ne matche avec aucun résultat.*
 
+### Environnement
+**Librairies** :
+`LeafletJS` `VueJS`
 
-### Librairies utilisées
-- LeafletJS
-- VueJS
+**Langage** :
+`Javascript` `PHP` `HTML` `CSS`
 
-### Langages utilisées
-- Javascript
-- PHP
-- HTML
-- CSS
-
-### Data source 
-- INSEE 
-- OpenstreetMap
+**Data source** : INSEE, OpenstreetMap
