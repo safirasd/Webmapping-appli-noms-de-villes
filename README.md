@@ -1,36 +1,55 @@
-# Application Webcartographique des noms de communes de France Métropolitaine et des territoires ultra-marins 
+# WebMapping Application – French Municipalities 
 
-Auteur : Safira Said 
-<br> D'après le cours de *Programmation* de Vincent De Oliveira - [Le web de A à Z](https://web.iamvdo.me)
-<br> Édité en mars 2026
+Author : Safira Said 
+<br> Based on Vincent De Oliveira's *Web Programming* course - [Le web de A à Z](https://web.iamvdo.me)
+<br> Last updated in March 2026
 
+### Overview
 
-Vous trouverez en page d'accueil :
-- La page "connexion" dans le menu qui n'est autre qu'une simulation de connexion.
-- La page "explorer la carte" qui vous redirige vers la rubrique dédiée à la recherche des noms de communes françaises.
+This web mapping application allows users to search for and explore the names and geographical boundaries of municipalities in Metropolitan France and French overseas territories.
 
-### Exploration de la carte
+### Home Page
 
-Taper sur la barre de recherche le nom de la/des commune(s) qui vous intéresse. 
+The home page provides access to two sections:
+
+- "Login" section in the menu which simulate login page.
+- "Map explorer" section redirected users to the map exploration interface, where they can search for French municipalities.
+
+### Map exploration
+
+Users can interact with the map through the following features:
+
+Search for municipalities: Enter the name of one or more municipalities in the search bar.
+
+Display geographical boundaries: Select a municipality from the search results to display its geographical boundaries and an associated popup on the map.
+
+View municipality information: Click on the popup to display the municipality's name and area in square kilometres (km²) in a dedicated information window.
+
+Search for another municipality: Enter a new municipality name in the search bar to clear the previous search.
+
+Explore search filters: Use the menu options to retrieve municipalities based on specific name patterns:
+
+Names starting with "Geo"
+
+Names containing "Ma"
+
+Names ending with "Tic"
+
+These search options use the IGN Geocoding API `https://data.geopf.fr/geocodage/openapi`.
+
+#### Additional Feature
+
+Click the Display Data button  `Afficher données` to view data classifying municipalities according to their area (km²). An information panel appears over the map. Click the button again to close it.
+
+**Additional Notes** : *Pressing the Enter key refreshes the map and clears the current search.*
 \
-Cliquer sur la commune de votre choix dans la liste afin de faire apparaître sa géométrie et le popup. En cliquant sur le pop-up, le nom de la commune et sa superficie en km² s'affichent sur la petite fenêtre.
-\
-Saisir une autre commune sur la barre de recherche pour vider l'ancienne requête.
-\
-Cliquer sur les options du Menu pour afficher les communes "Noms commençant par 'Geo'", "Noms contenant 'Ma'" et "Noms finissant par 'Tic'" via l'API `https://data.geopf.fr/geocodage/openapi`.
+*A dialog box automatically appears when the user enters a query containing a certain number of characters without matching any search results.*
 
-#### Fonctionnalité supplémentaire
-Cliquer sur le bouton `Afficher données` pour visualiser les données sur la classification des communes par superficie en km². Un panneau apparaît par-dessus la carte avec les informations. Pour désactiver le panneau, recliquer sur le bouton. 
-
-**Note** : *Lorsque l'on clique* `Entrée`, *la carte s'actualise et vide la recherche.*
-\
-*Une boîte de dialogue s'affiche automatiquement dès que l'utilisateur saisit un certain nombre de caractères qui ne matche avec aucun résultat.*
-
-### Environnement
-**Librairies** :
+### Technical Environment
+**Libraries and Frameworks** :
 `LeafletJS` `VueJS`
 
-**Langage** :
+**Languages** :
 `Javascript` `PHP` `HTML` `CSS`
 
-**Data source** : INSEE, OpenstreetMap
+**Data sources** : INSEE, OpenstreetMap
